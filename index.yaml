@@ -2,6 +2,27 @@ apiVersion: v1
 entries:
   coraza-spoa:
   - apiVersion: v2
+    appVersion: 0.9.2
+    created: "2026-12-23T12:27:25.661133284Z"
+    description: A Helm chart for Kubernetes to deploy Coraza SPOA WAF for HAProxy
+    digest: b73adc890cf9d96cb8b53f4f955a2e1a6acbd4a5d12097236cc033d668c1b2cb
+    home: https://github.com/corazawaf/charts
+    keywords:
+    - waf
+    - coraza
+    - spoa
+    - haproxy
+    - security
+    - firewall
+    - owasp
+    name: coraza-spoa
+    sources:
+    - https://github.com/corazawaf/coraza-spoa
+    type: application
+    urls:
+    - https://github.com/corazawaf/charts/releases/download/coraza-spoa-0.4.0/coraza-spoa-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
     appVersion: 0.7.2
     created: "2026-07-14T11:24:42.559339942Z"
     description: A Helm chart for Kubernetes to deploy Coraza SPOA WAF for HAProxy
@@ -148,4 +169,4 @@ entries:
     urls:
     - https://github.com/corazawaf/charts/releases/download/coraza-spoa-0.1.0/coraza-spoa-0.1.0.tgz
     version: 0.1.0
-generated: "2026-07-14T11:24:42.559369486Z"
+generated: "2026-12-23T12:27:25.66116858Z"
