@@ -2,5 +2,62 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>corazawaf/renovate-config"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The coraza-spoa chart takes its image tag from appVersion, and helm-docs repeats it in the README badge.",
+      "managerFilePatterns": [
+        "/^charts/coraza-spoa/Chart\\.yaml$/",
+        "/^charts/coraza-spoa/README\\.md$/"
+      ],
+      "matchStrings": [
+        "\\nappVersion:\\s*\"?(?<currentValue>\\d+\\.\\d+\\.\\d+)\"?",
+        "!\\[AppVersion: (?<currentValue>\\d+\\.\\d+\\.\\d+)\\]",
+        "badge/AppVersion-(?<currentValue>\\d+\\.\\d+\\.\\d+)-"
+      ],
+      "depNameTemplate": "ghcr.io/corazawaf/coraza-spoa",
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "A new coraza-spoa image is a new chart release: bump the chart version in Chart.yaml and in the README badges, which the helm-docs check compares. One rule per location, because the match strings of one rule all start from the same file contents.",
+      "matchPackageNames": [
+        "ghcr.io/corazawaf/coraza-spoa"
+      ],
+      "bumpVersions": [
+        {
+          "name": "coraza-spoa Chart.yaml version",
+          "filePatterns": [
+            "charts/coraza-spoa/Chart.yaml"
+          ],
+          "matchStrings": [
+            "\\nversion:\\s*(?<version>\\d+\\.\\d+\\.\\d+)"
+          ],
+          "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
+        },
+        {
+          "name": "coraza-spoa README version badge text",
+          "filePatterns": [
+            "charts/coraza-spoa/README.md"
+          ],
+          "matchStrings": [
+            "!\\[Version: (?<version>\\d+\\.\\d+\\.\\d+)\\]"
+          ],
+          "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
+        },
+        {
+          "name": "coraza-spoa README version badge URL",
+          "filePatterns": [
+            "charts/coraza-spoa/README.md"
+          ],
+          "matchStrings": [
+            "badge/Version-(?<version>\\d+\\.\\d+\\.\\d+)-"
+          ],
+          "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
+        }
+      ]
+    }
   ]
 }
