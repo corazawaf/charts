@@ -4,8 +4,8 @@ go 1.26.0
 
 require (
 	github.com/gruntwork-io/terratest v1.0.1
-	github.com/onsi/gomega v1.45.1
-	k8s.io/api v0.37.4
+	github.com/onsi/gomega v1.46.0
+	k8s.io/api v0.38.0
 )
 
 require (
